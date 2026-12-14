@@ -68,12 +68,12 @@ kotlin {
         getByName("jsMain") {
             dependencies {
                 // Kotlin's JS dependencies currently require @js-joda/core 3.2.0.
-                implementation(npm("@js-joda/timezone", "2.23.0"))
+                npm("@js-joda/timezone", "2.23.0")
             }
         }
         getByName("wasmJsMain") {
             dependencies {
-                implementation(npm("@js-joda/timezone", "2.23.0"))
+                npm("@js-joda/timezone", "2.23.0")
             }
         }
         val commonMain = getByName("commonMain") {
