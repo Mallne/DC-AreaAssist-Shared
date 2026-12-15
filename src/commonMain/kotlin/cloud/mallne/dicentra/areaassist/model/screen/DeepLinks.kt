@@ -26,17 +26,17 @@ object DeepLinks {
             "$compass?r=${Serialization().encodeToString(positions).encodeURLParameter()}"
 
         fun generateGeocompassDeeplink(): String =
-            "$geocompass"
+            geocompass
 
         fun generateAgrimensorDeeplink(
             parcelId: String,
         ): String =
-            "$agrimensor/${parcelId.encodeURLParameter()}"
+            "$agrimensor?viewing=${parcelId.encodeURLParameter()}"
 
         fun generateParcelDeeplink(
             parcelId: String,
         ): String =
-            "$parcel/${parcelId.encodeURLParameter()}"
+            "$parcel?id=${parcelId.encodeURLParameter()}"
 
         fun generateSearchDeeplink(
             queries: List<Query>? = null,
