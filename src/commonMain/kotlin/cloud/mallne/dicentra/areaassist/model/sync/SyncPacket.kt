@@ -12,6 +12,7 @@ import cloud.mallne.dicentra.areaassist.model.parcel.domain.ParcelPropertyDomain
 import cloud.mallne.dicentra.areaassist.model.parcel.domain.TaskDomain
 import cloud.mallne.geokit.Vertex
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.json.JsonElement
 import kotlin.time.Instant
 
@@ -37,7 +38,7 @@ sealed interface SyncPacket {
         override val link: ParcelLink,
         override val key: String,
         override val value: JsonElement,
-        override val type: KeyType,
+        @SerialName("propertyType") override val type: KeyType,
         override val updated: Instant
     ) : ParcelPropertyDomain, ParcelSpecificSyncPacket
 
