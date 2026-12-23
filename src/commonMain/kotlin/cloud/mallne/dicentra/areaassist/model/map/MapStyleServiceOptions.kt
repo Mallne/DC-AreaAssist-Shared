@@ -6,11 +6,10 @@ import cloud.mallne.dicentra.aviator.core.InflatedServiceOptions
 import cloud.mallne.dicentra.aviator.core.ServiceOptions
 import io.ktor.openapi.*
 import kotlinx.serialization.Serializable
-import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @Serializable
-data class MapStyleServiceOptions @OptIn(ExperimentalUuidApi::class) constructor(
+data class MapStyleServiceOptions(
     val serviceHint: String = Uuid.random().toString(),
     val name: Translatable = Translatable.Localization(mapOf(Translatable.Localization.ENGLISH to serviceHint)),
     val extraSources: List<MapSource> = listOf(),
